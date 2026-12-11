@@ -19,46 +19,23 @@ const settings = {
     fill: "forwards"
 };
 
-let buy = 0;
-let buyNumber = 0;
 let totalSum = 0;
 
-function addOrangeToBasket() {
+function addToBasket(phone, nameClass) {
     basketList.innerHTML += `
         <li class="bought">
-            <p class="bought-name-orange">${phoneToBuyOrange.dataset.name}</p>
-            <p>NOK ${phoneToBuyOrange.dataset.price},-</p>
+            <p class="${nameClass}">${phone.dataset.name}</p>
+            <p>NOK ${phone.dataset.price},-</p>
         </li>
     `;
 
     count.animate(keyframesScale, settings);
     showBasketOverview();
 
-    totalSum += Number(phoneToBuyOrange.dataset.price);
+    totalSum += Number(phone.dataset.price);
     totSum.innerHTML = `Total NOK:<br> ${totalSum},-`;
 
-    buy = basketOverview.querySelectorAll(".bought");
-    buyNumber = buy.length;
-    count.innerHTML = buyNumber;
-}
-
-function addGreenToBasket () {
-    basketList.innerHTML += `
-        <li class="bought">
-            <p class="bought-name-green">${phoneToBuyGreen.dataset.name}</p>
-            <p>NOK ${phoneToBuyGreen.dataset.price},-</p>
-        </li>
-    `;
-
-    count.animate(keyframesScale, settings);
-    showBasketOverview();
-
-    totalSum += Number(phoneToBuyGreen.dataset.price);
-    totSum.innerHTML = `Total NOK:<br> ${totalSum},-`;
-
-    buy = basketOverview.querySelectorAll(".bought");
-    buyNumber = buy.length;
-    count.innerHTML = buyNumber;
+    count.innerHTML = basketList.children.length;
 }
 
 function showBasketOverview() {
@@ -72,7 +49,7 @@ function hideBasketOverview() {
     basketOverview.style.visibility = "hidden";
 }
 
-buyBtnOrange.addEventListener("click", addOrangeToBasket);
-buyBtnGreen.addEventListener("click", addGreenToBasket);
+buyBtnOrange.addEventListener("click", () => addToBasket(phoneToBuyOrange, "bought-name-orange"));
+buyBtnGreen.addEventListener("click", () => addToBasket(phoneToBuyGreen, "bought-name-green"));
 basket.addEventListener("click", showBasketOverview);
 closeBasket.addEventListener("click", hideBasketOverview);
