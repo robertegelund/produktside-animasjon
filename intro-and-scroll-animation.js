@@ -22,8 +22,8 @@ phoneorange.addEventListener("animationend", () => {
 })
 
 function scrollPhones () {
-    phonegreen.style.top = (10 + scrollY) + "vh";
-    phoneorange.style.top = (10 - scrollY) + "vh";
+    phonegreen.style.top = `calc(10vh + ${scrollY}px)`;
+    phoneorange.style.top = `calc(10vh - ${scrollY}px)`;
 }
 
 document.addEventListener("scroll", scrollPhones);
