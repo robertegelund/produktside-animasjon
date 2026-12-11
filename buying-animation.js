@@ -21,7 +21,6 @@ const settings = {
 
 let buy = 0;
 let buyNumber = 0;
-let sums = [];
 let totalSum = 0;
 
 function addOrangeToBasket() {
@@ -32,15 +31,11 @@ function addOrangeToBasket() {
         </li>
     `;
 
-    sums.push(phoneToBuyOrange.dataset.price);
     count.animate(keyframesScale, settings);
     showBasketOverview();
 
-    for (let i=0; i<sums.length; i++) {
-        totalSum += Number(sums[i]);
-        totSum.innerHTML = "";
-        totSum.innerHTML += `Total NOK:<br> ${totalSum},-`;
-    }
+    totalSum += Number(phoneToBuyOrange.dataset.price);
+    totSum.innerHTML = `Total NOK:<br> ${totalSum},-`;
 
     buy = basketOverview.querySelectorAll(".bought");
     buyNumber = buy.length;
@@ -55,15 +50,11 @@ function addGreenToBasket () {
         </li>
     `;
 
-    sums.push(phoneToBuyGreen.dataset.price);
     count.animate(keyframesScale, settings);
     showBasketOverview();
 
-    for (let i=0; i<sums.length; i++) {
-        totalSum += Number(sums[i]);
-        totSum.innerHTML = "";
-        totSum.innerHTML += `Total NOK:<br> ${totalSum},-`;
-    }
+    totalSum += Number(phoneToBuyGreen.dataset.price);
+    totSum.innerHTML = `Total NOK:<br> ${totalSum},-`;
 
     buy = basketOverview.querySelectorAll(".bought");
     buyNumber = buy.length;
