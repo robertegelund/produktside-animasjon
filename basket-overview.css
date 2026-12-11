@@ -45,21 +45,6 @@
     font-weight: 200;
 }
 
-@keyframes comeDownGetUp {
-    0% {
-        top: -40vh;
-    }
-    20% {
-        top: 0;
-    }
-    80% {
-        top: 0;
-    }
-    100% {
-        top: -40vh;
-    }
-}
-
 @keyframes comeDown {
     to {
         top: 0;
