@@ -45,9 +45,15 @@ function showBasketOverview() {
 }
 
 function hideBasketOverview() {
-    basketOverview.style.animation = "getUp 1s forwards"
-    basketOverview.style.visibility = "hidden";
+    basketOverview.style.animation = "getUp 1s forwards";
 }
+
+// Skjul handlekurven først når getUp-animasjonen er ferdig, ellers synes den aldri
+basketOverview.addEventListener("animationend", (event) => {
+    if (event.animationName === "getUp") {
+        basketOverview.style.visibility = "hidden";
+    }
+});
 
 buyBtnOrange.addEventListener("click", () => addToBasket(phoneToBuyOrange, "bought-name-orange"));
 buyBtnGreen.addEventListener("click", () => addToBasket(phoneToBuyGreen, "bought-name-green"));
